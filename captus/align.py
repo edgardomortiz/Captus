@@ -1612,13 +1612,13 @@ def msa(
         if align_method.startswith("mafft"):
             mafft_cmd = [
                 mafft_path,
-                sett.ALIGN_ALGORITHMS[align_method]["arg"],
-                "--maxiterate",
-                "1000",
+                *sett.ALIGN_ALGORITHMS[align_method]["arg"],
                 "--reorder",
                 "--thread",
                 f"{threads}",
             ]
+            if "retree" not in align_method:
+                mafft_cmd += ["--maxiterate", "1000"]
             if f"{fasta_in}".lower().endswith(".faa"):
                 mafft_cmd += ["--amino"]
             else:
@@ -1658,28 +1658,17 @@ def msa(
                         " or 'retree2'\n"
                     )
         elif align_method.startswith("muscle"):
-            if f"{fasta_in}".lower().endswith(".faa"):
-                muscle_cmd = [
-                    muscle_path,
-                    "-amino",
-                    "-threads",
-                    f"{threads}",
-                    sett.ALIGN_ALGORITHMS[align_method]["arg"],
-                    f"{fasta_in}",
-                    "-output",
-                    f"{fasta_out}",
-                ]
-            else:
-                muscle_cmd = [
-                    muscle_path,
-                    "-nt",
-                    "-threads",
-                    f"{threads}",
-                    sett.ALIGN_ALGORITHMS[align_method]["arg"],
-                    f"{fasta_in}",
-                    "-output",
-                    f"{fasta_out}",
-                ]
+            muscle_seq_type = "-amino" if f"{fasta_in}".lower().endswith(".faa") else "-nt"
+            muscle_cmd = [
+                muscle_path,
+                muscle_seq_type,
+                "-threads",
+                f"{threads}",
+                *sett.ALIGN_ALGORITHMS[align_method]["arg"],
+                f"{fasta_in}",
+                "-output",
+                f"{fasta_out}",
+            ]
             muscle_log_file = Path(fasta_out.parent, f"{fasta_out.stem}.muscle.log")
             with open(muscle_log_file, "w") as muscle_log:
                 muscle_log.write(f"Captus' MUSCLE Command:\n  {' '.join(muscle_cmd)}\n\n\n")
@@ -1688,11 +1677,11 @@ def msa(
                     subprocess.run(
                         muscle_cmd, stdout=muscle_log, stderr=muscle_log, timeout=timeout, check=False
                     )
-                    if file_is_empty(fasta_out):
+                    if not fasta_out.exists():
+                        message = red(f"'{fasta_out_short}': FAILED alignment, output not generated")
+                    elif file_is_empty(fasta_out):
                         message = red(f"'{fasta_out_short}': FAILED alignment, empty output file")
                         fasta_out.unlink()
-                    elif not fasta_out.exists():
-                        message = red(f"'{fasta_out_short}': FAILED alignment, output not generated")
                     else:
                         rehead_root_msa(fasta_in, fasta_out, outgroup)
                         message = f"'{fasta_out_short}': aligned [{elapsed_time(time.time() - start)}]"

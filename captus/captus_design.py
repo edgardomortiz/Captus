@@ -27,10 +27,22 @@ from .select import select
 from .version import __version__
 
 
+def sanitize_kebab_args():
+    """Programmatically converts user kebab-case flags to snake_case variables
+
+    before argparse processes them, ensuring seamless compatibility.
+    """
+    import sys
+    sys.argv = [
+        f"--{arg[2:].replace('-', '_')}" if arg.startswith("--") else arg
+        for arg in sys.argv
+    ]
+
 class CaptusDesign:
     ################################################################################################
     ########################################################################## CAPTUS-DESIGN SECTION
     def __init__(self):
+        sanitize_kebab_args()
         description = bold(
             f"Captus {__version__}:"
             " Assembly of Phylogenomic Datasets from High-Throughput Sequencing data"
@@ -80,6 +92,7 @@ class CaptusDesign:
     ################################################################################################
     ################################################################################ CLUSTER SECTION
     def cluster(self):
+        sanitize_kebab_args()
         description = bold(
             "Captus-design: Cluster; find clusters of markers across genomes or transcripts\n"
         )
@@ -450,6 +463,7 @@ class CaptusDesign:
     ################################################################################################
     ################################################################################# SELECT SECTION
     def select(self):
+        sanitize_kebab_args()
         description = bold("Captus-design: Select; informed selection of clusters for bait creation\n")
         parser = argparse.ArgumentParser(
             usage="captusd select -c CAPTUS_CLUSTERS_DIR [options]",
@@ -707,6 +721,7 @@ class CaptusDesign:
     ################################################################################################
     ################################################################################### BAIT SECTION
     def bait(self):
+        sanitize_kebab_args()
         description = bold("Captus-design: Bait; create baits from selected alignments\n")
         parser = argparse.ArgumentParser(
             usage="captusd bait -s CAPTUS_SELECTED_DIR [options]",

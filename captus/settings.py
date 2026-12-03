@@ -716,14 +716,14 @@ ALN_DIRS = {
 
 # MAFFT/MUSCLE algorithms choices to real MAFFT/MUSCLE syntax translation
 ALIGN_ALGORITHMS = {
-    "mafft_auto": {"arg": "--auto", "aka": "(a.k.a. MAFFT's Automatic)"},
-    "mafft_genafpair": {"arg": "--genafpair", "aka": "(a.k.a. MAFFT's E-INS-i)"},
-    "mafft_localpair": {"arg": "--localpair", "aka": "(a.k.a. MAFFT's L-INS-i)"},
-    "mafft_globalpair": {"arg": "--globalpair", "aka": "(a.k.a. MAFFT's G-INS-i)"},
-    "mafft_retree1": {"arg": "--retree 1", "aka": "(a.k.a. MAFFT's FFT-NS-1)"},
-    "mafft_retree2": {"arg": "--retree 2", "aka": "(a.k.a. MAFFT's FFT-NS-2)"},
-    "muscle_align": {"arg": "-align", "aka": "(a.k.a. MUSCLE 5's PPP)"},
-    "muscle_super5": {"arg": "-super5", "aka": "(a.k.a. MUSCLE 5's Super5)"},
+    "mafft_auto": {"arg": ["--auto"], "aka": "(a.k.a. MAFFT's Automatic)"},
+    "mafft_genafpair": {"arg": ["--genafpair"], "aka": "(a.k.a. MAFFT's E-INS-i)"},
+    "mafft_localpair": {"arg": ["--localpair"], "aka": "(a.k.a. MAFFT's L-INS-i)"},
+    "mafft_globalpair": {"arg": ["--globalpair"], "aka": "(a.k.a. MAFFT's G-INS-i)"},
+    "mafft_retree1": {"arg": ["--retree", "1"], "aka": "(a.k.a. MAFFT's FFT-NS-1)"},
+    "mafft_retree2": {"arg": ["--retree", "2"], "aka": "(a.k.a. MAFFT's FFT-NS-2)"},
+    "muscle_align": {"arg": ["-align"], "aka": "(a.k.a. MUSCLE 5's PPP)"},
+    "muscle_super5": {"arg": ["-super5"], "aka": "(a.k.a. MUSCLE 5's Super5)"},
 }
 
 # TAPER default parameters

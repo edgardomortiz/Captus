@@ -28,9 +28,24 @@ from .misc import MyHelpFormatter, bold, red
 from .version import __version__
 
 
+def sanitize_kebab_args():
+    """Programmatically converts user kebab-case flags to snake_case variables
+
+    before argparse processes them, ensuring seamless compatibility.
+    """
+    import sys
+    sys.argv = [
+        f"--{arg[2:].replace('-', '_')}" if arg.startswith("--") else arg
+        for arg in sys.argv
+    ]
+
+
 class CaptusAssembly:
     ################################################################################################
     ######################################################################## CAPTUS-ASSEMBLY SECTION
+
+    sanitize_kebab_args()
+
     def __init__(self):
         description = bold(
             f"Captus {__version__}:"
@@ -87,6 +102,7 @@ class CaptusAssembly:
     ################################################################################################
     ################################################################################## CLEAN SECTION
     def clean(self):
+        sanitize_kebab_args()
         description = bold(
             "Captus-assembly: Clean; remove adaptors and quality-filter reads with BBTools\n"
         )
@@ -307,6 +323,7 @@ class CaptusAssembly:
     ################################################################################################
     ############################################################################### ASSEMBLE SECTION
     def assemble(self):
+        sanitize_kebab_args()
         description = bold("Captus-assembly: Assemble; perform de novo assembly using MEGAHIT\n")
         parser = argparse.ArgumentParser(
             usage="captus assemble -r READS [READS ...] [options]",
@@ -603,6 +620,7 @@ class CaptusAssembly:
     ################################################################################################
     ################################################################################ EXTRACT SECTION
     def extract(self):
+        sanitize_kebab_args()
         description = bold("Captus-assembly: Extract; recover markers from FASTA assemblies\n")
         parser = argparse.ArgumentParser(
             usage="captus extract -a CAPTUS_ASSEMBLIES_DIR [options]",
@@ -1236,6 +1254,7 @@ class CaptusAssembly:
     ################################################################################################
     ################################################################################## ALIGN SECTION
     def align(self):
+        sanitize_kebab_args()
         description = bold("Captus-assembly: Align; collect, align, and curate aligned markers\n")
         parser = argparse.ArgumentParser(
             usage="captus align -e CAPTUS_EXTRACTIONS_DIR [options]",
